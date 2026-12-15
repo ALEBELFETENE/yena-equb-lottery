@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">Alex እቁብ crown and lucky balls</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe33b"/>
+      <stop offset=".55" stop-color="#f7b900"/>
+      <stop offset="1" stop-color="#d88700"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#078337"/>
+      <stop offset="1" stop-color="#004b24"/>
+    </linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.6">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#092819" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <circle cx="80" cy="83" r="69" fill="none" stroke="url(#green)" stroke-width="8"/>
+  <path d="M25 56A67 67 0 0 1 53 25M108 25a67 67 0 0 1 27 31" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <path d="M48 45 60 55 80 33 100 55 112 45 106 69 54 69Z" fill="url(#gold)" stroke="#d99a00" stroke-width="2"/>
+    <circle cx="48" cy="43" r="5" fill="#ffd52a"/><circle cx="80" cy="30" r="5" fill="#ffd52a"/><circle cx="112" cy="43" r="5" fill="#ffd52a"/>
+    <path d="M55 72h50v7H55z" rx="3" fill="url(#gold)"/>
+    <text x="80" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="43" font-weight="900" font-style="italic" fill="url(#green)">A</text>
+    <circle cx="41" cy="103" r="15" fill="#f2bd00" stroke="#fff0a3" stroke-width="2"/><circle cx="119" cy="99" r="15" fill="#d91524" stroke="#ffc5c8" stroke-width="2"/>
+    <circle cx="80" cy="127" r="18" fill="url(#green)" stroke="#a4e1b4" stroke-width="2"/>
+    <g font-family="Arial, sans-serif" font-size="17" font-weight="900" text-anchor="middle" fill="#12311e"><text x="41" y="109">3</text><text x="119" y="105">5</text></g>
+    <text x="80" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="#fff">7</text>
+  </g>
+</svg>

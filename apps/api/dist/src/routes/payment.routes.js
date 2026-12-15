@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.paymentRouter = void 0;
+const express_1 = require("express");
+const payment_controller_1 = require("../controllers/payment.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const payment_proof_middleware_1 = require("../middleware/payment-proof.middleware");
+exports.paymentRouter = (0, express_1.Router)();
+exports.paymentRouter.get("/instructions", payment_controller_1.paymentController.instructions);
+exports.paymentRouter.post("/submit-proof", auth_middleware_1.authRequired, payment_proof_middleware_1.paymentProofUpload, payment_controller_1.paymentController.submitProof);

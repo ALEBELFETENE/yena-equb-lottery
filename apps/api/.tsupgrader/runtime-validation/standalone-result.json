@@ -1,0 +1,45 @@
+{
+  "planHash": "142fc5ced1875ea94d5f478e5b2a2cf1665dced0f662035a5d0152b9f76c95b8",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-03T11:49:24.2553442Z",
+  "retryCount": 3,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": false,
+    "setupDurationMs": 42843,
+    "setupFailureOutput": "setup step 1 \u0027npm\u0027 failed (exit=1, timedOut=False)\r\n\r\n\u003E @raffle/api@0.1.0 prisma:generate\r\n\u003E prisma generate\r\n\r\nwarn The configuration property \u0060package.json#prisma\u0060 is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., \u0060prisma.config.ts\u0060).\r\nFor more information, see: https://pris.ly/prisma-config\r\n\r\nnode:internal/process/promises:391\r\n    triggerUncaughtException(err, true /* fromPromise */);\r\n    ^\r\n\r\nError: aborted\r\n    at TLSSocket.socketCloseListener (node:_http_client:464:19)\r\n    at TLSSocket.emit (node:events:536:35)\r\n    at node:net:343:12\r\n    at TCP.done (node:_tls_wrap:648:7) {\r\n  code: \u0027ECONNRESET\u0027,\r\n  attemptNumber: 1,\r\n  retriesLeft: 2\r\n}\r\n\r\nNode.js v20.19.5\r\nnpm error Lifecycle script \u0060prisma:generate\u0060 failed with error:\r\nnpm error code 1\r\nnpm error path D:\\raffel\\raffle-system\\apps\\api\r\nnpm error workspace @raffle/api@0.1.0\r\nnpm error location D:\\raffel\\raffle-system\\apps\\api\r\nnpm error command failed\r\nnpm error command C:\\WINDOWS\\system32\\cmd.exe /d /s /c prisma generate\r\n",
+    "assertions": [],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "install",
+          "--no-package-lock",
+          "--prefer-offline",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "cwd": "D:\\raffel\\raffle-system",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "setup[1]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "prisma:generate",
+          "-w",
+          "apps/api"
+        ],
+        "cwd": "D:\\raffel\\raffle-system",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

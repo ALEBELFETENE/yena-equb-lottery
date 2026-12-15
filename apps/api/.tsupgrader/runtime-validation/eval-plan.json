@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-03T08:40:00Z",
+  "generatedOnPlatform": "win32",
+  "projectType": "server",
+  "setup": [
+    {
+      "command": "npm",
+      "args": ["install", "--no-package-lock", "--prefer-offline", "--no-audit", "--no-fund"],
+      "cwd": "D:\\raffel\\raffle-system",
+      "timeoutSeconds": 600
+    }
+  ],
+  "assertions": [
+    {
+      "name": "api-builds",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "build"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "health-endpoint-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "start"],
+      "url": "http://localhost:4000/health",
+      "env": {
+        "PORT": "4000",
+        "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/raffle_test",
+        "JWT_SECRET": "runtime-validation-only-secret-key-at-least-32-chars",
+        "TELEBIRR_VERIFY_URL": "https://transactioninfo.ethiotelecom.et/receipt",
+        "TELEBIRR_RECEIVER_NAME": "Raffle System"
+      },
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "public-raffle-list-200",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "start"],
+      "url": "http://localhost:4000/api/raffles",
+      "env": {
+        "PORT": "4000",
+        "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/raffle_test",
+        "JWT_SECRET": "runtime-validation-only-secret-key-at-least-32-chars",
+        "TELEBIRR_VERIFY_URL": "https://transactioninfo.ethiotelecom.et/receipt",
+        "TELEBIRR_RECEIVER_NAME": "Raffle System"
+      },
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "order-create-requires-auth",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "start"],
+      "url": "http://localhost:4000/api/orders",
+      "env": {
+        "PORT": "4000",
+        "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/raffle_test",
+        "JWT_SECRET": "runtime-validation-only-secret-key-at-least-32-chars",
+        "TELEBIRR_VERIFY_URL": "https://transactioninfo.ethiotelecom.et/receipt",
+        "TELEBIRR_RECEIVER_NAME": "Raffle System"
+      },
+      "verificationMethod": "http-status",
+      "expected": "401",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    }
+  ]
+}

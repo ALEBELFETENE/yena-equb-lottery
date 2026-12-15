@@ -1,0 +1,38 @@
+{
+  "name": "raffle-system",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "postinstall": "npm run prisma:generate -w apps/api",
+    "dev": "concurrently -n api,web,admin -c blue,green,magenta \"npm run dev -w apps/api\" \"npm run dev -w apps/web\" \"npm run dev -w apps/admin\"",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:admin": "npm run dev -w apps/admin",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run prisma:migrate -w apps/api",
+    "db:migrate:dev": "npm run prisma:migrate:dev -w apps/api",
+    "db:seed": "npm run prisma:seed -w apps/api",
+    "db:studio": "npm run prisma:studio -w apps/api",
+    "admin:create": "npm run admin:create -w apps/api",
+    "setup": "npm install && npm run db:migrate && npm run db:seed",
+    "setup:local": "npm install && npm run db:up && npm run db:migrate && npm run db:seed",
+    "build": "npm run build -w apps/api && npm run build -w apps/web && npm run build -w apps/admin"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "supabase": "^3.5.0"
+  },
+  "overrides": {
+    "deepmerge-ts": "^8.0.0",
+    "effect": "^3.22.1",
+    "postcss": "^8.5.23",
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+
+> @raffle/admin@0.1.0 dev
+> next dev -p 3001
+
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3001
+   - Network:      http://192.168.187.245:3001
+
+ ✓ Starting...
+ ✓ Ready in 5.3s
+ ○ Compiling /raffles/[id] ...
+ ✓ Compiled /raffles/[id] in 4s (634 modules)
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 8370ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 1196ms (654 modules)
+ GET /favicon.ico 307 in 1784ms
+ ✓ Compiled /icon.svg in 336ms (425 modules)
+ GET /icon.svg 200 in 542ms
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 902ms
+ GET /favicon.ico 307 in 68ms
+ GET /icon.svg 200 in 35ms
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 312ms
+ GET /icon.svg?3922b29dc73d3a5c 200 in 142ms
+ ✓ Compiled in 9.6s (651 modules)
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 932ms
+ ✓ Compiled in 1847ms (649 modules)
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 756ms
+ ✓ Compiled in 281ms (245 modules)
+ ✓ Compiled in 296ms (245 modules)
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 530ms
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 226ms
+ ✓ Compiled in 1232ms (649 modules)
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 559ms
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 680ms
+ ○ Compiling /icon.svg ...
+ ✓ Compiled /icon.svg in 986ms (421 modules)
+ GET /icon.svg?3922b29dc73d3a5c 200 in 1328ms
+ ○ Compiling /raffles ...
+ ✓ Compiled /raffles in 1023ms (659 modules)
+ GET /raffles 200 in 1430ms
+ ○ Compiling /orders ...
+ ✓ Compiled /orders in 769ms (666 modules)
+ GET /orders 200 in 1225ms
+ GET /raffles 200 in 113ms
+ GET /raffles/48e20830-a98a-4687-9944-bffc8da73074 200 in 172ms
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 129ms
+ GET /orders 200 in 81ms
+ GET /raffles/22677ee6-a0d3-4d99-a43b-d1ab97665f67 200 in 106ms
+ GET /raffles/2d3f9b70-668d-4c4e-8e5e-838cf35490dc 200 in 125ms

@@ -1,0 +1,49 @@
+{
+  "projectType": "server",
+  "setup": [
+    {
+      "command": "npm",
+      "args": ["ci", "--prefer-offline", "--no-audit"],
+      "timeoutSeconds": 600
+    }
+  ],
+  "assertions": [
+    {
+      "name": "workspace-build",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "build"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 600
+    },
+    {
+      "name": "api-unit-tests",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "test:unit", "-w", "apps/api"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "api-health-endpoint",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": ["run", "start"],
+      "cwd": "apps/api",
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": "4000",
+        "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/raffle_test",
+        "JWT_SECRET": "runtime-validation-only-secret-key-at-least-32-chars",
+        "TELEBIRR_VERIFY_URL": "https://transactioninfo.ethiotelecom.et/receipt",
+        "TELEBIRR_RECEIVER_NAME": "Raffle System"
+      },
+      "url": "http://localhost:4000/health",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.drawRouter = void 0;
+const express_1 = require("express");
+const draw_controller_1 = require("../controllers/draw.controller");
+const admin_middleware_1 = require("../middleware/admin.middleware");
+exports.drawRouter = (0, express_1.Router)();
+exports.drawRouter.get("/:raffleId/proof", draw_controller_1.drawController.getProof);
+exports.drawRouter.post("/:raffleId/prepare", admin_middleware_1.adminOnly, draw_controller_1.drawController.prepare);
+exports.drawRouter.post("/:raffleId/execute", admin_middleware_1.adminOnly, draw_controller_1.drawController.execute);
+exports.drawRouter.get("/:raffleId/public-proof", draw_controller_1.drawController.publicProof);

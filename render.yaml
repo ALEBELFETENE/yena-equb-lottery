@@ -1,0 +1,71 @@
+services:
+  - type: web
+    name: alex-raffle-api
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build -w apps/api
+    preDeployCommand: npm run prisma:migrate -w apps/api
+    startCommand: npm run start -w apps/api
+    healthCheckPath: /health
+    disk:
+      name: alex-raffle-uploads
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: TELEBIRR_VERIFY_URL
+        value: https://transactioninfo.ethiotelecom.et/receipt
+      - key: TELEBIRR_RECEIVER_NAME
+        sync: false
+      - key: TELEBIRR_RECEIVER_PHONE
+        sync: false
+      - key: CBE_ACCOUNT_NAME
+        sync: false
+      - key: CBE_ACCOUNT_NUMBER
+        sync: false
+      - key: ABYSSINIA_ACCOUNT_NAME
+        sync: false
+      - key: ABYSSINIA_ACCOUNT_NUMBER
+        sync: false
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+
+  - type: web
+    name: alex-raffle-customer
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build -w apps/web
+    startCommand: npm run start -w apps/web
+    envVars:
+      - key: API_URL
+        fromService:
+          type: web
+          name: alex-raffle-api
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: alex-raffle-admin
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build -w apps/admin
+    startCommand: npm run start -w apps/admin
+    envVars:
+      - key: API_URL
+        fromService:
+          type: web
+          name: alex-raffle-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NEXT_PUBLIC_WEB_URL
+        fromService:
+          type: web
+          name: alex-raffle-customer
+          envVarKey: RENDER_EXTERNAL_URL

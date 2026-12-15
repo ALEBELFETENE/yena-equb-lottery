@@ -1,0 +1,40 @@
+ ⨯ ./src/components/birr-lottery-wheel.tsx
+Error: 
+
+Caused by:
+    0: Failed to read source code from D:\raffel\raffle-system\apps\admin\src\components\birr-lottery-wheel.tsx
+    1: The system cannot find the file specified. (os error 2)
+
+Import trace for requested module:
+./src/components/birr-lottery-wheel.tsx
+./src/app/(dashboard)/raffles/[id]/page.tsx
+ ⨯ ./src/components/birr-lottery-wheel.tsx
+Error: 
+
+Caused by:
+    0: Failed to read source code from D:\raffel\raffle-system\apps\admin\src\components\birr-lottery-wheel.tsx
+    1: The system cannot find the file specified. (os error 2)
+
+Import trace for requested module:
+./src/components/birr-lottery-wheel.tsx
+./src/app/(dashboard)/raffles/[id]/page.tsx
+ ⨯ ./src/components/birr-lottery-wheel.tsx
+Error: 
+
+Caused by:
+    0: Failed to read source code from D:\raffel\raffle-system\apps\admin\src\components\birr-lottery-wheel.tsx
+    1: The system cannot find the file specified. (os error 2)
+
+Import trace for requested module:
+./src/components/birr-lottery-wheel.tsx
+./src/app/(dashboard)/raffles/[id]/page.tsx
+ ⨯ ./src/components/birr-lottery-wheel.tsx
+Error: 
+
+Caused by:
+    0: Failed to read source code from D:\raffel\raffle-system\apps\admin\src\components\birr-lottery-wheel.tsx
+    1: The system cannot find the file specified. (os error 2)
+
+Import trace for requested module:
+./src/components/birr-lottery-wheel.tsx
+./src/app/(dashboard)/raffles/[id]/page.tsx
