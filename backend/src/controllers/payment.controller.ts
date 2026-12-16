@@ -7,6 +7,7 @@ import { asyncHandler } from "../utils/asyncHandler";
 import { HttpError } from "../utils/httpError";
 import { env } from "../config/env";
 import { logger } from "../config/logger";
+import { storageService } from "../services/storage.service";
 
 const ORDER_HOLD_MS = 15 * 60 * 1000;
 
@@ -101,10 +102,21 @@ export const paymentController = {
     }
 
     const filename = `${randomUUID()}${image.extension}`;
-    const uploadDirectory = resolve(env.UPLOAD_DIR);
-    const filePath = resolve(uploadDirectory, filename);
-    await mkdir(uploadDirectory, { recursive: true });
-    await writeFile(filePath, req.file.buffer, { flag: "wx" });
+    const filePath = resolve(env.UPLOAD_DIR, filename);
+    if (storageService.isConfigured()) {
+      await storageService.upload(env.SUPABASE_PAYMENT_BUCKET, filename, req.file.buffer, req.file.mimetype);
+    } else {
+      await mkdir(env.UPLOAD_DIR, { recursive: true });
+      await writeFile(filePath, req.file.buffer, { flag: "wx" });
+    }
+
+    const removeUploadedProof = async () => {
+      if (storageService.isConfigured()) {
+        await storageService.remove(env.SUPABASE_PAYMENT_BUCKET, filename);
+      } else {
+        await unlink(filePath);
+      }
+    };
 
     let updated;
     try {
@@ -125,14 +137,14 @@ export const paymentController = {
         },
       });
     } catch (error) {
-      await unlink(filePath).catch((cleanupError: unknown) => {
+      await removeUploadedProof().catch((cleanupError: unknown) => {
         logger.error({ err: cleanupError, filePath }, "Failed to clean up an unlinked payment proof");
       });
       throw error;
     }
 
     if (updated.count !== 1) {
-      await unlink(filePath).catch((cleanupError: unknown) => {
+      await removeUploadedProof().catch((cleanupError: unknown) => {
         logger.error({ err: cleanupError, filePath }, "Failed to clean up an unlinked payment proof");
       });
       throw new HttpError(409, "Order is no longer payable");

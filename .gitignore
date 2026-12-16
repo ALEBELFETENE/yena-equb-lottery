@@ -4,6 +4,7 @@
 backend/uploads/
 node_modules/
 .next/
+.vercel/
 dist/
 *.tsbuildinfo
 *.log

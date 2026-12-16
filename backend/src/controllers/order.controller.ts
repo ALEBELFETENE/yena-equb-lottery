@@ -7,6 +7,7 @@ import { asyncHandler } from "../utils/asyncHandler";
 import { HttpError } from "../utils/httpError";
 import { ticketService } from "../services/ticket.service";
 import { env } from "../config/env";
+import { storageService } from "../services/storage.service";
 
 const ORDER_HOLD_MS = 15 * 60 * 1000;
 
@@ -183,7 +184,9 @@ export const orderController = {
     if (!mimeType) throw new HttpError(404, "Payment proof not found");
 
     try {
-      const image = await readFile(resolve(env.UPLOAD_DIR, filename));
+      const image = storageService.isConfigured()
+        ? await storageService.download(env.SUPABASE_PAYMENT_BUCKET, filename)
+        : await readFile(resolve(env.UPLOAD_DIR, filename));
       res.setHeader("Cache-Control", "private, no-store");
       res.type(mimeType).send(image);
     } catch (error) {

@@ -7,6 +7,7 @@ import { env } from "../config/env";
 import { raffleService } from "../services/raffle.service";
 import { asyncHandler } from "../utils/asyncHandler";
 import { HttpError } from "../utils/httpError";
+import { storageService } from "../services/storage.service";
 
 function parseDate(value: unknown, field: string): Date {
   if (typeof value !== "string" && !(value instanceof Date)) {
@@ -67,13 +68,19 @@ export const raffleController = {
     const filename = `${randomUUID()}${extension}`;
     const directory = resolve(env.UPLOAD_DIR, "prizes");
     const filePath = resolve(directory, filename);
-    await mkdir(directory, { recursive: true });
-    await writeFile(filePath, req.file.buffer, { flag: "wx" });
+    if (storageService.isConfigured()) {
+      await storageService.upload(env.SUPABASE_PRIZE_BUCKET, filename, req.file.buffer, req.file.mimetype);
+    } else {
+      await mkdir(directory, { recursive: true });
+      await writeFile(filePath, req.file.buffer, { flag: "wx" });
+    }
 
     const oldDetails = raffle.itemDetails && typeof raffle.itemDetails === "object" && !Array.isArray(raffle.itemDetails)
       ? raffle.itemDetails as Record<string, unknown>
       : {};
-    const photoUrl = `/prize-images/${filename}`;
+    const photoUrl = storageService.isConfigured()
+      ? storageService.publicUrl(env.SUPABASE_PRIZE_BUCKET, filename)
+      : `/prize-images/${filename}`;
     try {
       const updated = await prisma.raffle.update({
         where: { id: raffle.id },
@@ -81,7 +88,11 @@ export const raffleController = {
       });
       res.json(updated);
     } catch (error) {
-      await unlink(filePath).catch(() => undefined);
+      if (storageService.isConfigured()) {
+        await storageService.remove(env.SUPABASE_PRIZE_BUCKET, filename).catch(() => undefined);
+      } else {
+        await unlink(filePath).catch(() => undefined);
+      }
       throw error;
     }
   }),

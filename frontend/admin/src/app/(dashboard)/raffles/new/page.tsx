@@ -95,7 +95,7 @@ export default function NewRafflePage() {
             onChange={(event) => setPhoto(event.target.files?.[0] ?? null)}
             className="mt-1 block w-full rounded border px-3 py-2"
           />
-          <span className="mt-1 block text-xs font-normal text-slate-500">JPEG, PNG, or WebP, up to 5 MB.</span>
+          <span className="mt-1 block text-xs font-normal text-slate-500">JPEG, PNG, or WebP, up to 4 MB.</span>
         </label>
         {photoPreview && (
           <img src={photoPreview} alt="Prize image preview" className="h-48 w-full rounded-lg border object-cover" />
