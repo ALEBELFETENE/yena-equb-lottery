@@ -1,7 +1,7 @@
 .env
 .env.*
 !.env.example
-apps/api/uploads/
+backend/uploads/
 node_modules/
 .next/
 dist/
@@ -11,4 +11,4 @@ dist/
 **/.tsupgrader/
 supabase/.temp/
 supabase/.branches/
-apps/api/.test-uploads/
+backend/.test-uploads/

@@ -9,7 +9,7 @@ running, start the local Supabase stack from the repository root:
 npx supabase start
 ```
 
-Set `DATABASE_URL` and `DIRECT_URL` in `apps/api/.env` to the local database URL
+Set `DATABASE_URL` and `DIRECT_URL` in `backend/.env` to the local database URL
 printed by the CLI (the default local database port is `54322`). Apply the
 Prisma migrations, create your own first admin account interactively, and start
 the apps:
@@ -59,8 +59,8 @@ verified migration before they can use password sign-in.
 4. From the repository root, create the API environment file:
 
    ```powershell
-   Copy-Item apps\api\.env.example apps\api\.env
-   notepad apps\api\.env
+   Copy-Item backend\.env.example backend\.env
+   notepad backend\.env
    ```
 
    Replace the Supabase URL placeholders with the connection details from the
@@ -70,8 +70,8 @@ verified migration before they can use password sign-in.
    admin password in `.env`.
    Set `TELEBIRR_RECEIVER_PHONE` if you want the checkout page to show the
    recipient's phone number. To offer bank transfers, set the CBE and Abyssinia
-   account name and number variables in `apps/api/.env`. These payment details are
-   shown to buyers; keep them out of source control and never commit `apps/api/.env`
+   account name and number variables in `backend/.env`. These payment details are
+   shown to buyers; keep them out of source control and never commit `backend/.env`
    or share its database password.
 
    The API can run without payment recipient details configured, but checkout will

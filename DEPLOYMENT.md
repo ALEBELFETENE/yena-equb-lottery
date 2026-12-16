@@ -7,7 +7,7 @@ proofs and prize photos are stored on a Render persistent disk.
 ## 1. Prepare the repository
 
 1. Commit and push this project to a private GitHub repository. Do not commit
-   `apps/api/.env`, database URLs, payment account details, or passwords.
+   `backend/.env`, database URLs, payment account details, or passwords.
 2. Sign in to Supabase and create a project. Save the database password in a
    password manager.
 3. In Supabase, open **Project Settings → Database → Connection string**. Copy

@@ -6,7 +6,7 @@ if (process.env.VERCEL === "1") {
 }
 
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
-const result = spawnSync(npmCommand, ["run", "prisma:generate", "-w", "apps/api"], {
+const result = spawnSync(npmCommand, ["run", "prisma:generate", "-w", "backend"], {
   stdio: "inherit",
   shell: process.platform === "win32",
 });

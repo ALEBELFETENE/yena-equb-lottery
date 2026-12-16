@@ -3,9 +3,9 @@ services:
     name: alex-raffle-api
     runtime: node
     plan: starter
-    buildCommand: npm ci --include=dev && npm run build -w apps/api
-    preDeployCommand: npm run prisma:migrate -w apps/api
-    startCommand: npm run start -w apps/api
+    buildCommand: npm ci --include=dev && npm run build -w backend
+    preDeployCommand: npm run prisma:migrate -w backend
+    startCommand: npm run start -w backend
     healthCheckPath: /health
     disk:
       name: alex-raffle-uploads
@@ -43,8 +43,8 @@ services:
     name: alex-raffle-customer
     runtime: node
     plan: starter
-    buildCommand: npm ci --include=dev && npm run build -w apps/web
-    startCommand: npm run start -w apps/web
+    buildCommand: npm ci --include=dev && npm run build -w frontend/customer
+    startCommand: npm run start -w frontend/customer
     envVars:
       - key: API_URL
         fromService:
@@ -56,8 +56,8 @@ services:
     name: alex-raffle-admin
     runtime: node
     plan: starter
-    buildCommand: npm ci --include=dev && npm run build -w apps/admin
-    startCommand: npm run start -w apps/admin
+    buildCommand: npm ci --include=dev && npm run build -w frontend/admin
+    startCommand: npm run start -w frontend/admin
     envVars:
       - key: API_URL
         fromService:

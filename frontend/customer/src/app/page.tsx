@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ViewPrizeLink from "@/components/view-prize-link";
 import { serverFetch } from "@/lib/server-api";
 import type { PublicWinner, Raffle } from "@/lib/api-client";
 
@@ -157,12 +158,7 @@ export default async function HomePage() {
                       <p className="text-right text-xs text-slate-500"><strong className="block text-sm text-slate-800">{raffle.remaining}</strong> remaining</p>
                     )}
                   </div>
-                  <Link
-                    href={`/raffle/${encodeURIComponent(raffle.id)}`}
-                    className="button-primary mt-5 w-full"
-                  >
-                    View prize <span aria-hidden="true" className="ml-2 transition group-hover:translate-x-1">→</span>
-                  </Link>
+                  <ViewPrizeLink href={`/raffle/${encodeURIComponent(raffle.id)}`} />
                 </div>
               </article>
               );

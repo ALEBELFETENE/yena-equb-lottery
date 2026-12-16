@@ -13,7 +13,7 @@ const messages = {
     existingCustomer: "Already have an account? Sign in", noOtp: "No verification code required. Use a phone number you own; it is not verified.",
     myTicketsTitle: "My Tickets", back: "← Back", loading: "Loading…",
     noTickets: "You haven't bought any tickets yet.", serviceUpdate: "Service update",
-    unavailable: "ዕጣዎች ለጊዜው አይገኙም", tryAgain: "Try again",
+    unavailable: "ዕጣዎች ለጊዜው አይገኙም", tryAgain: "Try again", buyTicket: "Buy ticket", viewPrize: "View prize",
   },
   am: {
     home: "መነሻ", myTickets: "ትኬቶቼ", signIn: "ግባ", signOut: "ውጣ",
@@ -24,7 +24,7 @@ const messages = {
     existingCustomer: "መለያ አለዎት? ይግቡ", noOtp: "የማረጋገጫ ኮድ አያስፈልግም። የራስዎን ስልክ ቁጥር ይጠቀሙ፤ ቁጥሩ አይረጋገጥም።",
     myTicketsTitle: "ትኬቶቼ", back: "← ተመለስ", loading: "በመጫን ላይ…",
     noTickets: "እስካሁን ምንም ትኬት አልገዙም።", serviceUpdate: "የአገልግሎት ማሻሻያ",
-    unavailable: "ዕጣዎች ለጊዜው አይገኙም", tryAgain: "እንደገና ይሞክሩ",
+    unavailable: "ዕጣዎች ለጊዜው አይገኙም", tryAgain: "እንደገና ይሞክሩ", buyTicket: "ትኬት ይግዙ", viewPrize: "ሽልማት ይመልከቱ",
   },
   om: {
     home: "Mana", myTickets: "Tikeetota koo", signIn: "Seeni", signOut: "Ba'i",
@@ -35,7 +35,7 @@ const messages = {
     existingCustomer: "Akkaawuntii qabdaa? Seeni", noOtp: "Koodiin mirkaneessaa hin barbaachisu. Lakkoofsa bilbilaa kee fayyadami.",
     myTicketsTitle: "Tikeetota Koo", back: "← Deebi'i", loading: "Fe'aa jira…",
     noTickets: "Ammaaf tikeetii hin bitne.", serviceUpdate: "Oduu tajaajilaa",
-    unavailable: "Tombolawwan yeroo ammaa hin argaman", tryAgain: "Irra deebi'ii yaali",
+    unavailable: "Tombolawwan yeroo ammaa hin argaman", tryAgain: "Irra deebi'ii yaali", buyTicket: "Tikeetii bitadhu", viewPrize: "Badhaasa ilaali",
   },
 } as const;
 

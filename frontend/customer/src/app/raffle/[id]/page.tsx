@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BuyTicketLink from "@/components/buy-ticket-link";
 import { serverFetch } from "@/lib/server-api";
 import type { Raffle } from "@/lib/api-client";
 
@@ -77,12 +78,7 @@ export default async function RaffleDetail({
             </div>
 
             {registrationOpen ? (
-              <Link
-                href={`/buy/${raffle.id}`}
-                className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg"
-              >
-                Buy Ticket
-              </Link>
+              <BuyTicketLink href={`/buy/${raffle.id}`} />
             ) : (
               <p className="rounded-lg bg-amber-50 px-4 py-3 text-center text-sm font-semibold text-amber-800">
                 {raffle.status === "closed"
