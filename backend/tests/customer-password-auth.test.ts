@@ -34,7 +34,10 @@ describe("Customer password authentication", () => {
       role: "buyer",
       isVerified: false,
     });
-    expect(verifyPassword("a-long-customer-password", createArgs.data.passwordHash)).toBe(true);
+    const passwordHash = createArgs.data.passwordHash;
+    expect(passwordHash).toEqual(expect.any(String));
+    if (typeof passwordHash !== "string") throw new Error("Expected registration to store a password hash");
+    expect(verifyPassword("a-long-customer-password", passwordHash)).toBe(true);
   });
 
   it("rejects duplicate phone numbers without changing the existing account", async () => {
