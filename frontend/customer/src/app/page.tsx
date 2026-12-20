@@ -3,6 +3,8 @@ import ViewPrizeLink from "@/components/view-prize-link";
 import { serverFetch } from "@/lib/server-api";
 import type { PublicWinner, Raffle } from "@/lib/api-client";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   let raffles: Raffle[];
   let winners: PublicWinner[] = [];
