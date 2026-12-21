@@ -1,29 +1,24 @@
-﻿# Alex Equb Raffle System
+# Alex Equb Lottery
 
-A raffle platform with separate customer and administration frontends, an Express API, PostgreSQL persistence, and shared TypeScript types.
+A lottery platform with a customer website, an admin portal, an Express API,
+PostgreSQL persistence, and Supabase Storage. The customer site and admin portal
+are served by one Next.js app; the API runs at `/api/*` on the same origin.
 
 ## Project structure
 
 ```text
-frontend/
-  customer/       Customer website (Next.js App Router)
-  admin/          Admin dashboard (Next.js App Router)
-backend/
-  src/
-    config/       Environment and database configuration
-    controllers/  HTTP request handlers
-    middleware/   Express middleware
-    routes/       API route registration
-    services/     Application and raffle logic
-    utils/        Shared API helpers
-  prisma/         Database schema and migrations
-  tests/          API tests
-packages/
-  shared/         Shared TypeScript types and constants
-supabase/         Local Supabase configuration
+src/app/                 Next.js customer and admin routes
+  (customer)/            Customer pages at the root URLs
+  admin/                 Admin portal at /admin
+components/              Shared customer and admin components
+lib/                     Frontend API clients and language providers
+api/index.ts             Vercel serverless Express entry point
+api/src/                 Express API source
+api/prisma/              Prisma schema and migrations
+api/tests/               API test files
+public/                  Next.js static assets
+supabase/                Local Supabase configuration
 ```
-
-The frontends use Next.js, so their route files and components follow the Next.js App Router layout rather than a Vite `App.jsx` / `main.jsx` layout.
 
 ## Common commands
 
@@ -35,4 +30,7 @@ npm run db:migrate
 npm run admin:create
 ```
 
-See [SUPABASE_SETUP.md](SUPABASE_SETUP.md) for local and hosted database setup, and [DEPLOYMENT.md](DEPLOYMENT.md) for the Render and Supabase deployment steps.
+Copy `.env.local.example` to `.env.local` for local environment values. See
+[VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md) for the single-project Vercel
+setup and required environment variables, and [SUPABASE_SETUP.md](SUPABASE_SETUP.md)
+for database and storage setup.

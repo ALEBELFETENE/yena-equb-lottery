@@ -1,7 +1,8 @@
 .env
 .env.*
 !.env.example
-backend/uploads/
+!.env.local.example
+api/uploads/
 node_modules/
 .next/
 .vercel/
@@ -12,4 +13,4 @@ dist/
 **/.tsupgrader/
 supabase/.temp/
 supabase/.branches/
-backend/.test-uploads/
+api/.test-uploads/

@@ -1,71 +1,63 @@
-# Deploy the complete raffle system on Vercel
+# Deploy the full raffle system as one Vercel project
 
-The monorepo deploys as three separate Vercel projects, all connected to the
-same GitHub repository:
+The repository root is a Next.js app. Customer pages keep their existing URLs,
+admin pages are under `/admin`, and the Express API is served by one Vercel
+Function at `/api/*`. PostgreSQL and uploaded images remain in Supabase.
 
-- `backend` — Express API running as a Vercel Function
-- `frontend/customer` — customer Next.js site
-- `frontend/admin` — admin Next.js site
+## 1. Configure Supabase
 
-PostgreSQL and file storage remain in Supabase. The API uses Supabase Storage
-for prize images (public bucket) and payment proofs (private bucket).
+Create a public `prize-images` Storage bucket and a private `payment-proofs`
+bucket. Keep the Supabase secret key on the server; never use a `NEXT_PUBLIC_`
+name for it.
 
-## 1. Prepare Supabase
+Use the Supabase transaction pooler URL on port `6543` for `DATABASE_URL` and
+the direct or session-pooler URL on port `5432` for `DIRECT_URL`. URL-encode any
+special characters in the database password.
 
-1. Create or select the Supabase project.
-2. Create two Storage buckets in **Storage → New bucket**:
-   - `prize-images` — **Public bucket** enabled
-   - `payment-proofs` — **Public bucket** disabled
-3. Keep the secret key server-side. Do not use it in either frontend and do
-   not name it with the `NEXT_PUBLIC_` prefix.
-4. Copy the database connection strings from **Project Settings → Database →
-   Connection string**. Use the transaction pooler URL (port `6543`, with
-   `pgbouncer=true`) for `DATABASE_URL`; use the direct connection or session
-   pooler URL for `DIRECT_URL`.
+If the database already has tables, check its existing schema and Prisma
+migration history before applying migrations. Do not paste the SQL schema and
+run Prisma migrations on the same database as competing setup methods.
 
-Do not paste `SUPABASE_SCHEMA.sql` into the SQL editor as well. If the database
-already has a `"User"` table, inspect its tables and Prisma migration history
-first; do not deploy migrations into an unknown existing schema.
+## 2. Add Vercel environment variables
 
-## 2. Import the API project
-
-In Vercel, choose **Import single project** for the backend. Set **Root
-Directory** to `backend` and choose the detected Express framework. Keep the
-build command from `backend/vercel.json`:
-
-```text
-npm run prisma:generate && npm run build
-```
-
-Add these production environment variables to the API project:
+In the Vercel project's **Settings → Environment Variables**, add these for
+Production and Preview:
 
 ```text
 NODE_ENV=production
-DATABASE_URL=<Supabase transaction pooler connection string>
-DIRECT_URL=<Supabase direct or session pooler connection string>
-SUPABASE_URL=https://<project-ref>.supabase.co
-SUPABASE_SECRET_KEY=<Supabase secret key>
-SUPABASE_PRIZE_BUCKET=prize-images
-SUPABASE_PAYMENT_BUCKET=payment-proofs
-JWT_SECRET=<new random secret of at least 32 characters>
+DATABASE_URL=<Supabase transaction pooler URL on port 6543>
+DIRECT_URL=<Supabase direct or session pooler URL on port 5432>
+JWT_SECRET=<new random secret with at least 32 characters>
 JWT_EXPIRES_IN=7d
 TELEBIRR_VERIFY_URL=https://transactioninfo.ethiotelecom.et/receipt
+SUPABASE_URL=https://<project-ref>.supabase.co
+SUPABASE_SECRET_KEY=<Supabase server-side secret key>
+SUPABASE_PRIZE_BUCKET=prize-images
+SUPABASE_PAYMENT_BUCKET=payment-proofs
 ```
 
-Add payment recipient variables only for methods you intend to offer:
-`TELEBIRR_RECEIVER_NAME`, `TELEBIRR_RECEIVER_PHONE`, `CBE_ACCOUNT_NAME`,
-`CBE_ACCOUNT_NUMBER`, `ABYSSINIA_ACCOUNT_NAME`, and
-`ABYSSINIA_ACCOUNT_NUMBER`.
+Add the payment recipient settings you use: `TELEBIRR_RECEIVER_NAME`,
+`TELEBIRR_RECEIVER_PHONE`, `CBE_ACCOUNT_NAME`, `CBE_ACCOUNT_NUMBER`,
+`ABYSSINIA_ACCOUNT_NAME`, and `ABYSSINIA_ACCOUNT_NUMBER`. Production OTP delivery
+also needs `AFRO_SMS_API_KEY`, `AFRO_SMS_FROM`, and `AFRO_SMS_SENDER`.
 
-## 3. Apply database migrations and create the first admin
+Do not add `API_URL` or `NEXT_PUBLIC_WEB_URL`; frontend requests use same-origin
+`/api` paths. `PORT` and `UPLOAD_DIR` are for local development only.
 
-Use a trusted computer that can reach Supabase. From the repository root in
-PowerShell, set the production connection strings for the current session and
-run the Prisma migrations:
+## 3. Import and deploy
+
+Import the Git repository as one Vercel project. Keep **Root Directory** set to
+`./`, select **Next.js**, and leave the standard build settings in place. The
+root `vercel.json` routes API requests to the Express function. Deploy once.
+
+## 4. Prepare the database and admin account
+
+From a trusted computer, use the production database URLs only in the current
+PowerShell session, then run the migrations and create the admin account:
 
 ```powershell
-$env:DATABASE_URL = Read-Host "Paste Supabase transaction pooler URL"
-$env:DIRECT_URL = Read-Host "Paste Supabase direct or session pooler URL"
+$env:DATABASE_URL = Read-Host "Supabase transaction pooler URL"
+$env:DIRECT_URL = Read-Host "Supabase direct or session pooler URL"
 npm ci
 npm run db:migrate
 npm run admin:create
@@ -73,53 +65,53 @@ Remove-Item Env:DATABASE_URL
 Remove-Item Env:DIRECT_URL
 ```
 
-The admin command prompts for a phone number and password. Do not commit these
-values or add them to Vercel environment variables. If the schema already
-exists or migrations report that a relation already exists, stop and resolve
-the migration history before continuing.
+The admin command prompts for the account credentials. Do not commit them or
+put them in Vercel variables. If migration fails because a table already exists,
+stop and reconcile the current database with Prisma migration history first.
 
-After migrations and admin creation, deploy the API and verify
-`https://<api-project>.vercel.app/health` returns `{"ok":true}`.
+## 5. Verify
 
-## 4. Import the customer project
+- Open `/` and `/admin/login` on the deployed domain.
+- Check `/api/health` returns `{"ok":true}`.
+- Sign in at `/admin/login`; check `/admin/raffles` and `/admin/orders`.
+- Upload a prize image and payment proof, and confirm they use the configured
+  Supabase Storage buckets.
+- If a request fails, inspect **Deployments → Functions → Logs**.
 
-Create another standalone Vercel project from the same repository and set **Root
-Directory** to `frontend/customer`. Keep the detected Next.js framework and
-default build settings. Add:
+## Local commands
 
-```text
-API_URL=https://<api-project>.vercel.app
+Copy `.env.local.example` to `.env.local`, fill in local Supabase/database
+values, then run:
+
+```powershell
+npm ci
+npm run dev
 ```
 
-Deploy and note the customer URL.
+This starts Next.js on port 3000 and the local Express API on port 4000. To
+use an alternate web port when 3000 is already occupied, start `npm run
+dev:api` in one terminal, then run `npm run dev:web -- -p 3010` in a second
+terminal and open `http://localhost:3010`.
 
-## 5. Import the admin project
+To exercise Vercel's local routing and serverless function handling instead, use
+the Vercel CLI:
 
-Create a third standalone Vercel project from the same repository and set **Root
-Directory** to `frontend/admin`. Keep the detected Next.js framework and
-default build settings. Add:
-
-```text
-API_URL=https://<api-project>.vercel.app
-NEXT_PUBLIC_WEB_URL=https://<customer-project>.vercel.app
+```powershell
+npm install --global vercel
+vercel dev
 ```
 
-Deploy and sign in with the admin account created earlier.
+Then open the local URL printed by the CLI and check `/`, `/admin/login`, and
+`/api/health`.
 
-## 6. Check the deployment
+## Serverless notes
 
-- Open the customer home page, raffle details, sign-in, and ticket purchase.
-- Open the admin site and confirm raffles and orders load.
-- Upload a prize image and verify it loads from the public `prize-images`
-  bucket.
-- Submit a payment proof and check that the admin can view it through the
-  private bucket-backed API route.
-- Check each Vercel project's **Deployments → Functions → Logs** if a request
-  fails.
-
-Use **Import single project** for each app. Do not group all three apps into
-one Vercel project; they require different root directories and environment
-variables.
-
-The API limits image uploads to 4 MB to leave room for multipart request
-overhead under Vercel Functions' request-body limit.
+- File uploads use Supabase Storage when deployed. Vercel's local filesystem is
+  temporary; files written there are not persistent. Move any old files that
+  were stored under `backend/uploads` into the matching Supabase buckets.
+- OTP values and login state are stored in PostgreSQL/JWTs, not process memory.
+- The API handles each request in a Vercel Function. Do not add always-running
+  workers or rely on long tasks finishing after a request; use a managed queue
+  or scheduled Vercel Function for future background jobs.
+- There are no application WebSocket routes in the current API. For future
+  real-time state, use a managed realtime service or an external pub/sub store.
