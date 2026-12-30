@@ -35,13 +35,6 @@ const schema = z.object({
   ABYSSINIA_ACCOUNT_NUMBER: z.string().trim().default(""),
   UPLOAD_DIR: z.string().default("./uploads"),
 }).superRefine((values, context) => {
-  if (process.env.VERCEL === "1" && (!values.SUPABASE_URL || !values.SUPABASE_SECRET_KEY)) {
-    context.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: "SUPABASE_URL and SUPABASE_SECRET_KEY are required when deploying the API to Vercel",
-      path: ["SUPABASE_SECRET_KEY"],
-    });
-  }
   if (Boolean(values.SUPABASE_URL) !== Boolean(values.SUPABASE_SECRET_KEY)) {
     context.addIssue({
       code: z.ZodIssueCode.custom,

@@ -71,6 +71,9 @@ export const raffleController = {
     if (storageService.isConfigured()) {
       await storageService.upload(env.SUPABASE_PRIZE_BUCKET, filename, req.file.buffer, req.file.mimetype);
     } else {
+      if (process.env.VERCEL === "1") {
+        throw new HttpError(503, "Cloud storage is not configured");
+      }
       await mkdir(directory, { recursive: true });
       await writeFile(filePath, req.file.buffer, { flag: "wx" });
     }
