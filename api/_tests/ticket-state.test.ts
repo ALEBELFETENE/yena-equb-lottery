@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client";
-import { prisma } from "../src/config/db";
-import { ticketService } from "../src/services/ticket.service";
+import { prisma } from "../_src/config/db";
+import { ticketService } from "../_src/services/ticket.service";
 
 describe("Ticket payment transition", () => {
   afterEach(() => jest.restoreAllMocks());

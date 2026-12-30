@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import jwt from "jsonwebtoken";
 import request from "supertest";
-import { prisma } from "../src/config/db";
-import { createServer } from "../src/server";
-import { env } from "../src/config/env";
+import { prisma } from "../_src/config/db";
+import { createServer } from "../_src/server";
+import { env } from "../_src/config/env";
 
 describe("Order status transitions", () => {
   afterEach(() => {

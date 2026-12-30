@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import request from "supertest";
-import { prisma } from "../src/config/db";
-import { createServer } from "../src/server";
-import { authService } from "../src/services/auth.service";
-import { hashPassword, verifyPassword } from "../src/utils/password";
+import { prisma } from "../_src/config/db";
+import { createServer } from "../_src/server";
+import { authService } from "../_src/services/auth.service";
+import { hashPassword, verifyPassword } from "../_src/utils/password";
 
 describe("Customer password authentication", () => {
   afterEach(() => {

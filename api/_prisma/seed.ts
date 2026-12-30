@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
-import { getAdminSeedConfig } from "../src/utils/admin-seed-config";
-import { hashPassword } from "../src/utils/password";
+import { getAdminSeedConfig } from "../_src/utils/admin-seed-config";
+import { hashPassword } from "../_src/utils/password";
 
 const prisma = new PrismaClient();
 

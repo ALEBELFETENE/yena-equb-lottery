@@ -1,5 +1,5 @@
 import axios from "axios";
-import { verificationService } from "../src/services/verification.service";
+import { verificationService } from "../_src/services/verification.service";
 
 describe("Telebirr receipt verification", () => {
   afterEach(() => jest.restoreAllMocks());

@@ -3,6 +3,7 @@
 !.env.example
 !.env.local.example
 api/uploads/
+api/_dist/
 node_modules/
 .next/
 .vercel/

@@ -1,8 +1,8 @@
 import jwt from "jsonwebtoken";
 import request from "supertest";
-import { createServer } from "../src/server";
-import { env } from "../src/config/env";
-import { raffleService } from "../src/services/raffle.service";
+import { createServer } from "../_src/server";
+import { env } from "../_src/config/env";
+import { raffleService } from "../_src/services/raffle.service";
 
 describe("Raffle update API", () => {
   afterEach(() => jest.restoreAllMocks());

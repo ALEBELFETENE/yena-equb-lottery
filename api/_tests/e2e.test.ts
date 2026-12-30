@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals";
 import request from "supertest";
-import { createServer } from "../src/server";
-import { prisma } from "../src/config/db";
-import { randomService } from "../src/services/random.service";
-import { smsService } from "../src/services/sms.service";
-import { hashPassword } from "../src/utils/password";
+import { createServer } from "../_src/server";
+import { prisma } from "../_src/config/db";
+import { randomService } from "../_src/services/random.service";
+import { smsService } from "../_src/services/sms.service";
+import { hashPassword } from "../_src/utils/password";
 
 const app = createServer();
 const ADMIN_PHONE = "+251911000001";

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import axios from "axios";
-import { smsService } from "../src/services/sms.service";
+import { smsService } from "../_src/services/sms.service";
 
 const originalEnv = {
   NODE_ENV: process.env.NODE_ENV,

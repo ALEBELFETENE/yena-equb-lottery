@@ -4,22 +4,22 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"npm run dev:api\" \"next dev\"",
-    "dev:api": "nodemon --watch api/src --ext ts --exec ts-node api/src/server.ts",
+    "dev:api": "nodemon --watch api/_src --ext ts --exec ts-node api/_src/server.ts",
     "dev:web": "next dev",
     "build": "npm run build:api && next build",
     "prebuild": "npm run prisma:generate",
     "start": "next start",
-    "start:api": "node api/dist/src/server.js",
+    "start:api": "node api/_dist/_src/server.js",
     "build:api": "tsc -p api/tsconfig.json",
-    "prisma:generate": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js generate --schema api/prisma/schema.prisma",
-    "db:migrate": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js migrate deploy --schema api/prisma/schema.prisma",
-    "db:migrate:dev": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js migrate dev --schema api/prisma/schema.prisma",
-    "db:seed": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js db seed --schema api/prisma/schema.prisma",
-    "db:studio": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js studio --schema api/prisma/schema.prisma",
-    "admin:create": "node -r ./scripts/load-env.cjs ./node_modules/ts-node/dist/bin.js api/prisma/create-admin.ts"
+    "prisma:generate": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js generate --schema api/_prisma/schema.prisma",
+    "db:migrate": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js migrate deploy --schema api/_prisma/schema.prisma",
+    "db:migrate:dev": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js migrate dev --schema api/_prisma/schema.prisma",
+    "db:seed": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js db seed --schema api/_prisma/schema.prisma",
+    "db:studio": "node -r ./scripts/load-env.cjs ./node_modules/prisma/build/index.js studio --schema api/_prisma/schema.prisma",
+    "admin:create": "node -r ./scripts/load-env.cjs ./node_modules/ts-node/dist/bin.js api/_prisma/create-admin.ts"
   },
   "prisma": {
-    "seed": "ts-node api/prisma/seed.ts"
+    "seed": "ts-node api/_prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.1.0",

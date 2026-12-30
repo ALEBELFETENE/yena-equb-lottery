@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach } from "@jest/globals";
 import { execSync } from "child_process";
 import { rm } from "fs/promises";
 import { resolve } from "path";
-import { prisma } from "../src/config/db";
+import { prisma } from "../_src/config/db";
 import { assertTestDatabaseUrl } from "./test-database";
 
 // Use a separate test DB. Never touches dev data.

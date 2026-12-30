@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
-import { getAdminSeedConfig } from "../src/utils/admin-seed-config";
+import { getAdminSeedConfig } from "../_src/utils/admin-seed-config";
 
 describe("admin seed configuration", () => {
   it("accepts a configured Ethiopian admin phone and non-placeholder password", () => {

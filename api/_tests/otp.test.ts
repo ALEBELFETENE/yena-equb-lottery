@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
-import { hashOtp, verifyOtp } from "../src/utils/otp";
+import { hashOtp, verifyOtp } from "../_src/utils/otp";
 
 describe("OTP storage", () => {
   it("stores an HMAC digest rather than the submitted code", () => {

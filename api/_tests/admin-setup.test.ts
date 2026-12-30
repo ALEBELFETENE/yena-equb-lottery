@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import request from "supertest";
-import { env } from "../src/config/env";
-import { createServer } from "../src/server";
-import { authService } from "../src/services/auth.service";
+import { env } from "../_src/config/env";
+import { createServer } from "../_src/server";
+import { authService } from "../_src/services/auth.service";
 
 describe("First admin setup", () => {
   afterEach(() => {

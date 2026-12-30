@@ -1,5 +1,5 @@
 import { defaultClient, fetchBeacon } from "drand-client";
-import { randomService } from "../src/services/random.service";
+import { randomService } from "../_src/services/random.service";
 
 jest.mock("drand-client", () => ({
   defaultClient: jest.fn(),

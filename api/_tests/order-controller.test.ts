@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import type { NextFunction, Request, Response } from "express";
-import { prisma } from "../src/config/db";
-import { orderController } from "../src/controllers/order.controller";
+import { prisma } from "../_src/config/db";
+import { orderController } from "../_src/controllers/order.controller";
 
 describe("Buyer order details", () => {
   afterEach(() => {

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import jwt from "jsonwebtoken";
 import request from "supertest";
-import { prisma } from "../src/config/db";
-import { env } from "../src/config/env";
-import { createServer } from "../src/server";
+import { prisma } from "../_src/config/db";
+import { env } from "../_src/config/env";
+import { createServer } from "../_src/server";
 
 const USER_ID = "buyer-id";
 const token = jwt.sign({ sub: USER_ID, role: "buyer" }, env.JWT_SECRET);

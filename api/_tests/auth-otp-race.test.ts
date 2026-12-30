@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
-import { prisma } from "../src/config/db";
-import { authService } from "../src/services/auth.service";
-import { hashOtp } from "../src/utils/otp";
+import { prisma } from "../_src/config/db";
+import { authService } from "../_src/services/auth.service";
+import { hashOtp } from "../_src/utils/otp";
 
 const PHONE = "+251911000002";
 

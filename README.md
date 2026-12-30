@@ -12,10 +12,10 @@ src/app/                 Next.js customer and admin routes
   admin/                 Admin portal at /admin
 components/              Shared customer and admin components
 lib/                     Frontend API clients and language providers
-api/index.ts             Vercel serverless Express entry point
-api/src/                 Express API source
-api/prisma/              Prisma schema and migrations
-api/tests/               API test files
+api/index.js             Vercel serverless Express entry point
+api/_src/                Express API source (kept out of Vercel function routing)
+api/_prisma/             Prisma schema and migrations
+api/_tests/              API test files
 public/                  Next.js static assets
 supabase/                Local Supabase configuration
 ```

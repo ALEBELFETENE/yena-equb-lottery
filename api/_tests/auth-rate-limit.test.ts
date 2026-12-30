@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it } from "@jest/globals";
 import request from "supertest";
-import { createServer } from "../src/server";
-import { env } from "../src/config/env";
+import { createServer } from "../_src/server";
+import { env } from "../_src/config/env";
 import { ipKeyGenerator } from "express-rate-limit";
 import {
   adminLoginLimiter,
   otpRequestLimiter,
   otpVerifyLimiter,
-} from "../src/middleware/auth-rate-limit.middleware";
+} from "../_src/middleware/auth-rate-limit.middleware";
 
 describe("Authentication rate limits", () => {
   afterEach(async () => {

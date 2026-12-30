@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import { Prisma } from "@prisma/client";
-import { prisma } from "../src/config/db";
-import { raffleService } from "../src/services/raffle.service";
+import { prisma } from "../_src/config/db";
+import { raffleService } from "../_src/services/raffle.service";
 
 const resolvedMock = <T>(value: T) =>
   jest.fn<() => Promise<T>>().mockResolvedValue(value);

@@ -1,6 +1,6 @@
 import { afterEach, expect, it, jest } from "@jest/globals";
-import { prisma } from "../src/config/db";
-import { raffleService } from "../src/services/raffle.service";
+import { prisma } from "../_src/config/db";
+import { raffleService } from "../_src/services/raffle.service";
 
 afterEach(() => {
   jest.restoreAllMocks();
