@@ -12,3 +12,18 @@ export async function serverFetch<T>(path: string): Promise<T> {
   }
   return data as T;
 }
+
+/** Fetch a list endpoint without allowing an unexpected response shape to crash a Server Component. */
+export async function serverFetchList<T>(path: string): Promise<T[]> {
+  const data = await serverFetch<unknown>(path);
+  if (Array.isArray(data)) return data as T[];
+
+  if (data && typeof data === "object") {
+    const record = data as Record<string, unknown>;
+    for (const key of ["data", "items", "raffles", "winners"]) {
+      if (Array.isArray(record[key])) return record[key] as T[];
+    }
+  }
+
+  throw new Error(`Expected a list response from ${path}`);
+}

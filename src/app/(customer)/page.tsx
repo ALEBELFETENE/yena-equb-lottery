@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ViewPrizeLink from "@/components/view-prize-link";
-import { serverFetch } from "@/lib/server-api";
+import { serverFetchList } from "@/lib/server-api";
 import type { PublicWinner, Raffle } from "@/lib/api-client";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +9,7 @@ export default async function HomePage() {
   let raffles: Raffle[];
   let winners: PublicWinner[] = [];
   try {
-    raffles = await serverFetch<Raffle[]>("/api/raffles");
+    raffles = await serverFetchList<Raffle>("/api/raffles");
   } catch (error) {
     console.error("Failed to load active raffles", error);
     return (
@@ -28,7 +28,7 @@ export default async function HomePage() {
   }
 
   try {
-    winners = await serverFetch<PublicWinner[]>("/api/raffles/winners");
+    winners = await serverFetchList<PublicWinner>("/api/raffles/winners");
   } catch (error) {
     console.error("Failed to load public winners", error);
   }
