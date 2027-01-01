@@ -25,5 +25,10 @@ export async function serverFetchList<T>(path: string): Promise<T[]> {
     }
   }
 
-  throw new Error(`Expected a list response from ${path}`);
+  const responseShape = data === null
+    ? "null"
+    : typeof data === "object"
+      ? `object with keys: ${Object.keys(data).join(", ") || "none"}`
+      : typeof data;
+  throw new Error(`Expected a list response from ${path}; received ${responseShape}`);
 }

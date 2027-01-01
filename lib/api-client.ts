@@ -80,6 +80,18 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return data as T;
 }
 
+async function requestList<T>(path: string): Promise<T[]> {
+  const data = await request<unknown>(path);
+  if (Array.isArray(data)) return data as T[];
+  if (data && typeof data === "object") {
+    const record = data as Record<string, unknown>;
+    for (const key of ["data", "items", "raffles", "winners"]) {
+      if (Array.isArray(record[key])) return record[key] as T[];
+    }
+  }
+  throw new Error(`The API returned an unexpected list response for ${path}`);
+}
+
 export const api = {
   registerCustomer: (fullName: string, phone: string, password: string) =>
     request<{ token: string; user: { id: string; phone: string; role: string } }>(
@@ -99,7 +111,8 @@ export const api = {
       }
     ),
 
-  listRaffles: () => request<Raffle[]>("/api/raffles"),
+  listRaffles: () => requestList<Raffle>("/api/raffles"),
+  listWinners: () => requestList<PublicWinner>("/api/raffles/winners"),
   getRaffle: (id: string) => request<Raffle>(`/api/raffles/${encodeURIComponent(id)}`),
   paymentInstructions: () => request<PaymentInstructions>("/api/payments/instructions"),
 
